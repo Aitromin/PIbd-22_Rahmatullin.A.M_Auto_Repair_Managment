@@ -1,6 +1,8 @@
 using Autofac;
 using Auto_Repair_Managment.Data;
 using Auto_Repair_Managment.Forms;
+using Auto_Repair_Managment.Reports;
+using Auto_Repair_Managment.Reports.Builders;
 using Auto_Repair_Managment.Repositories;
 using Auto_Repair_Managment.Repositories.Realizations;
 using Microsoft.Extensions.Logging;
@@ -17,6 +19,7 @@ public static class ContainerConfigurator
         RegisterLogging(builder);
         RegisterDataContext(builder);
         RegisterRepositories(builder);
+        RegisterReports(builder);
         RegisterForms(builder);
         return builder.Build();
     }
@@ -44,6 +47,16 @@ public static class ContainerConfigurator
         builder.RegisterType<SparePartUsageRepository>().As<ISparePartUsageRepository>().InstancePerDependency();
     }
 
+    private static void RegisterReports(ContainerBuilder builder)
+    {
+        builder.RegisterType<WordBuilder>().AsSelf().InstancePerDependency();
+        builder.RegisterType<ExcelBuilder>().AsSelf().InstancePerDependency();
+        builder.RegisterType<PdfBuilder>().AsSelf().InstancePerDependency();
+        builder.RegisterType<ReferenceBooksWordReport>().AsSelf().InstancePerDependency();
+        builder.RegisterType<MechanicOperationsExcelReport>().AsSelf().InstancePerDependency();
+        builder.RegisterType<WorkTypeRevenuePdfReport>().AsSelf().InstancePerDependency();
+    }
+
     private static void RegisterForms(ContainerBuilder builder)
     {
         builder.RegisterType<MainForm>().AsSelf().ExternallyOwned();
@@ -57,5 +70,8 @@ public static class ContainerConfigurator
         builder.RegisterType<AppointmentAddForm>().AsSelf().ExternallyOwned();
         builder.RegisterType<RepairOrderListForm>().AsSelf().ExternallyOwned();
         builder.RegisterType<RepairOrderAddForm>().AsSelf().ExternallyOwned();
+        builder.RegisterType<ReferenceBooksReportForm>().AsSelf().ExternallyOwned();
+        builder.RegisterType<MechanicOperationsReportForm>().AsSelf().ExternallyOwned();
+        builder.RegisterType<WorkTypeRevenueReportForm>().AsSelf().ExternallyOwned();
     }
 }

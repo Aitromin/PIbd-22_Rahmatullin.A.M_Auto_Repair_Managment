@@ -12,6 +12,9 @@ partial class MainForm
     private ToolStripMenuItem appointmentsMenuItem;
     private ToolStripMenuItem repairOrdersMenuItem;
     private ToolStripMenuItem reportsMenuItem;
+    private ToolStripMenuItem referenceBooksReportMenuItem;
+    private ToolStripMenuItem mechanicOperationsReportMenuItem;
+    private ToolStripMenuItem workTypeRevenueReportMenuItem;
 
     protected override void Dispose(bool disposing)
     {
@@ -34,6 +37,9 @@ partial class MainForm
         appointmentsMenuItem = new ToolStripMenuItem();
         repairOrdersMenuItem = new ToolStripMenuItem();
         reportsMenuItem = new ToolStripMenuItem();
+        referenceBooksReportMenuItem = new ToolStripMenuItem();
+        mechanicOperationsReportMenuItem = new ToolStripMenuItem();
+        workTypeRevenueReportMenuItem = new ToolStripMenuItem();
         mainMenuStrip.SuspendLayout();
         SuspendLayout();
         mainMenuStrip.Items.AddRange(new ToolStripItem[] { referencesMenuItem, operationsMenuItem, reportsMenuItem });
@@ -62,8 +68,18 @@ partial class MainForm
         repairOrdersMenuItem.Name = "repairOrdersMenuItem";
         repairOrdersMenuItem.Text = "Заказ-наряды";
         repairOrdersMenuItem.Click += RepairOrdersMenuItem_Click;
+        reportsMenuItem.DropDownItems.AddRange(new ToolStripItem[] { referenceBooksReportMenuItem, mechanicOperationsReportMenuItem, workTypeRevenueReportMenuItem });
         reportsMenuItem.Name = "reportsMenuItem";
         reportsMenuItem.Text = "Отчеты";
+        referenceBooksReportMenuItem.Name = "referenceBooksReportMenuItem";
+        referenceBooksReportMenuItem.Text = "Справочники (Word)";
+        referenceBooksReportMenuItem.Click += ReferenceBooksReportMenuItem_Click;
+        mechanicOperationsReportMenuItem.Name = "mechanicOperationsReportMenuItem";
+        mechanicOperationsReportMenuItem.Text = "Операции механиков (Excel)";
+        mechanicOperationsReportMenuItem.Click += MechanicOperationsReportMenuItem_Click;
+        workTypeRevenueReportMenuItem.Name = "workTypeRevenueReportMenuItem";
+        workTypeRevenueReportMenuItem.Text = "Выручка по видам работ (PDF)";
+        workTypeRevenueReportMenuItem.Click += WorkTypeRevenueReportMenuItem_Click;
         AutoScaleDimensions = new SizeF(7F, 15F);
         AutoScaleMode = AutoScaleMode.Font;
         ClientSize = new Size(800, 450);
